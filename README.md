@@ -18,7 +18,7 @@ DDD is against the idea of having a single unified model; instead it divides a l
 ## Requirements
 
 - Mysql >= 9
-- Node >= 16
+- Node >= 22
 
 
 ## Integrations and libs

@@ -1,14 +1,15 @@
-# Etapa de build
-FROM node:18 AS builder
+FROM node:22-slim AS builder
 WORKDIR /app
 COPY package*.json ./
-RUN npm install
+RUN npm ci
 COPY . .
 RUN npm run build
 
-# Etapa de produção
-FROM node:18 AS production
+FROM node:22-slim AS production
+ENV NODE_ENV=production
 WORKDIR /app
+COPY package*.json ./
+RUN npm ci --omit=dev && npm cache clean --force
 COPY --from=builder /app/dist ./dist
-COPY --from=builder /app/node_modules ./node_modules
+USER node
 CMD ["node", "dist/main"]
